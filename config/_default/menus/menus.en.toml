@@ -19,16 +19,11 @@
   url = "/fun-photos/"
   weight = 35
 
+# URL comes from params.contactForm (see config/_default/params.toml)
 [[main]]
-  name = "Endorsements"
-  url = "/endorsements/content/endorsers/"
-  weight = 40
-
-  # URL comes from params.yardSignForm (see config/_default/params.toml)
-  [[main]]
-  name = "Request a Yard Sign"
+  name = "Contact"
   url = "#"
-  weight = 50
+  weight = 40
 
 [[social]]
   name = "Facebook"

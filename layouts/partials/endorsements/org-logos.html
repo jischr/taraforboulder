@@ -1,14 +1,16 @@
 {{/*
-  Renders a logo grid for organization endorsements.
+  Renders a logo grid for organization endorsements (and optional distinctions).
   Pass either:
     - the organizations list, or
-    - a dict: { "organizations": ..., "align": "start"|"center" }
+    - a dict: { "organizations": ..., "distinctions": ..., "align": "start"|"center" }
   Only entries with a resolvable assets/images/orgs/{logo}.* file are shown.
 */}}
 {{ $orgs := . }}
+{{ $distinctions := slice }}
 {{ $align := "center" }}
-{{ if and (reflect.IsMap .) (isset . "organizations") }}
+{{ if and (reflect.IsMap .) (or (isset . "organizations") (isset . "distinctions")) }}
   {{ $orgs = .organizations }}
+  {{ with .distinctions }}{{ $distinctions = . }}{{ end }}
   {{ $align = .align | default "center" }}
 {{ end }}
 {{ $logos := slice }}
@@ -23,7 +25,16 @@
   {{ end }}
   {{ if and (reflect.IsMap .) .logo }}
     {{ with resources.GetMatch (printf "images/orgs/%s.*" .logo) }}
-      {{ $logos = $logos | append (dict "img" . "name" $name "logo" $logoKey) }}
+      {{ $logos = $logos | append (dict "img" . "name" $name "logo" $logoKey "isDistinction" false) }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{ range $distinctions }}
+  {{ $name := .name }}
+  {{ $logoKey := .logo }}
+  {{ with .logo }}
+    {{ with resources.GetMatch (printf "images/orgs/%s.*" .) }}
+      {{ $logos = $logos | append (dict "img" . "name" $name "logo" $logoKey "isDistinction" true) }}
     {{ end }}
   {{ end }}
 {{ end }}
@@ -35,7 +46,7 @@
   {{ end }}
 </div>
 {{ else }}
-<div class="endorsements-section__logos row g-3">
+<div class="endorsements-section__logos row g-3 justify-content-center">
   {{ range . }}
   <div class="col-8 col-md-5 col-lg-4 endorsement-logo{{ if eq .logo "sc" }} endorsement-logo--compact{{ end }}">
     <img src="{{ .img.RelPermalink }}" alt="{{ .name }}" loading="lazy">

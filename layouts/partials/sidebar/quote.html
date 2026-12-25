@@ -11,9 +11,11 @@
           <div class="quote-section__body">
             {{ .Content }}
           </div>
+          {{ with $.Site.Params.yardSignForm }}
           <div class="quote-section__cta">
-            <a class="btn btn-dark btn-lg px-4" target="_blank" rel="noopener" href="{{ $.Site.Params.yardSignForm }}" role="button">{{ .Params.ctaText | default "Request a Yard Sign" }}</a>
+            <a class="btn btn-dark btn-lg px-4" target="_blank" rel="noopener" href="{{ . }}" role="button">{{ $approach.Params.ctaText | default "Request a Yard Sign" }}</a>
           </div>
+          {{ end }}
         </div>
       </div>
     </div>

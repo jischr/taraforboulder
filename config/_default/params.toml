@@ -71,12 +71,12 @@ copyRight = "Copyright (c) 2026 Tara Winer for Council"
 # Alert (set alertLink to make the banner clickable; leave empty for plain text)
 alert = true
 alertDismissable = true
-alertText = "Ballots have arrived! Vote by Nov 3."
+alertText = "Thank you, Boulder! I'm honored to be re-elected to City Council."
 alertLink = ""
 
 # Campaign URLs — update these when links change (used site-wide: nav, footer, alerts)
-yardSignForm = "https://docs.google.com/forms/d/e/1FAIpQLScTexM0QQg4A3A0YKdA051kvwI_2BxKt_277zXwX6NxJD02oQ/viewform?usp=preview"
-endorseForm = "https://docs.google.com/forms/d/e/1FAIpQLSdDR8EpbHghNE9hkBXrncvyDvP_he_sPTWsI_HgzYBBh9J71A/viewform?usp=header"
+yardSignForm = ""
+endorseForm = ""
 contactForm = "https://forms.gle/NkJo5bzddj8UHzCn6"
 
 # Endorsements: which year's content to show at /endorsements/content/endorsers/ and /endorsements/content/quotes/
@@ -92,7 +92,7 @@ editPage = false
 lastMod = false
 
 [sections]
-  sectionNav = ["issues", "experience", "bio", "fun-photos", "endorsements"]
+  sectionNav = ["issues", "experience", "bio", "fun-photos"]
 
 [options]
   lazySizes = true

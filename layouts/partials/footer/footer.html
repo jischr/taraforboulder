@@ -7,11 +7,16 @@
         <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $.Site.Params.Title }}">
       {{ end }}
     </div>
+    {{ if or .Site.Params.endorseForm .Site.Params.yardSignForm }}
     <div class="footer__cta">
-      <a class="btn btn-dark px-4 me-2 mb-2" href="{{ .Site.Params.contactForm }}" target="_blank" rel="noopener">Contact</a>
-      <a class="btn btn-dark px-4 me-2 mb-2" href="{{ .Site.Params.endorseForm }}" target="_blank" rel="noopener">Endorse</a>
-      <a class="btn btn-dark px-4 mb-2" href="{{ .Site.Params.yardSignForm }}" target="_blank" rel="noopener">Yard Sign</a>
+      {{ with .Site.Params.endorseForm }}
+      <a class="btn btn-dark px-4 mx-1 mb-2" href="{{ . }}" target="_blank" rel="noopener">Endorse</a>
+      {{ end }}
+      {{ with .Site.Params.yardSignForm }}
+      <a class="btn btn-dark px-4 mx-1 mb-2" href="{{ . }}" target="_blank" rel="noopener">Yard Sign</a>
+      {{ end }}
     </div>
+    {{ end }}
     {{ with .Site.Menus.social }}
     <div class="footer__social">
       {{ range . }}

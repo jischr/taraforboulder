@@ -1,5 +1,5 @@
 ---
-title : "Re-elect Tara Winer"
+title : "Tara Winer"
 description: "Boulder City Council Member"
 lead: "Balanced Solutions for a Stronger Community"
 date: 2023-06-16T17:46:28-06:00

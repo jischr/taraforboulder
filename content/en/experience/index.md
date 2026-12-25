@@ -24,6 +24,7 @@ images: []
 - Role: Council Member
 - Elected to a 2-year term in November 2021
 - Re-elected to a 3-year term in November 2023
+- Re-elected to a 4-year term in November 2026
 
 ### Downtown Boulder Community Initiatives Board (DBCI)
 *2020 - present*

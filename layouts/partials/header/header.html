@@ -32,9 +32,10 @@
           </a></li>
           {{- $current := . -}}
           {{ range .Site.Menus.main -}}
-            {{- $externalLink := in .Name "Yard Sign" -}}
             {{- $menuURL := .URL -}}
-            {{- if $externalLink }}{{ $menuURL = $current.Site.Params.yardSignForm }}{{ end -}}
+            {{- $externalLink := or (hasPrefix $menuURL "http") (in .Name "Yard Sign") (eq .Name "Contact") -}}
+            {{- if in .Name "Yard Sign" }}{{ $menuURL = $current.Site.Params.yardSignForm }}{{ end -}}
+            {{- if eq .Name "Contact" }}{{ $menuURL = $current.Site.Params.contactForm }}{{ end -}}
             {{- $active := or ($current.IsMenuCurrent "main" .) ($current.HasMenuCurrent "main" .) -}}
             {{- $active = or $active (eq .Name $current.Title) -}}
             <li class="nav-item">

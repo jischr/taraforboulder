@@ -4,14 +4,11 @@
   <div class="container">
     <div class="endorsements-section__header text-center">
       <p class="endorsements-section__kicker" id="endorsements-heading">Support</p>
-      <h2 class="endorsements-section__title">Community endorsements</h2>
-      <p class="endorsements-section__lead">Trusted organizations and neighbors are backing Tara's re-election.</p>
+      <h2 class="endorsements-section__title">Endorsements &amp; Recognition</h2>
+      <p class="endorsements-section__lead">Trusted organizations and neighbors backed Tara's 2026 re-election.</p>
     </div>
-    {{ with $data.organizations }}
-      {{ partial "endorsements/org-logos.html" . }}
-    {{ end }}
-    {{ with $data.distinctions }}
-      {{ partial "endorsements/distinctions.html" (dict "items" . "align" "center" "showNote" false) }}
+    {{ if or $data.organizations $data.distinctions }}
+      {{ partial "endorsements/org-logos.html" (dict "organizations" $data.organizations "distinctions" $data.distinctions "align" "center") }}
     {{ end }}
   </div>
 </section>
