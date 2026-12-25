@@ -1,5 +1,7 @@
 # Updating site content
 
+[![Netlify Status](https://api.netlify.com/api/v1/badges/d3bf6b81-5340-485a-a16a-bc3cae78ded7/deploy-status)](https://app.netlify.com/projects/taraforboulder/deploys)
+
 This guide is for anyone who updates content on the Tara for Boulder site using **only the GitHub website**—no coding experience or special software needed.
 
 ---
