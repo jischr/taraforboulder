@@ -4,7 +4,9 @@
   "engines": {
     "node": ">=24.0.0"
   },
-  "browserslist": ["defaults"],
+  "browserslist": [
+    "defaults"
+  ],
   "repository": "https://github.com/jischr/taraforboulder",
   "license": "MIT",
   "scripts": {
@@ -30,9 +32,6 @@
     "version": "auto-changelog -p && git add CHANGELOG.md"
   },
   "devDependencies": {
-    "@babel/cli": "^7.18",
-    "@babel/core": "^7.22",
-    "@babel/preset-env": "7.20.2",
     "@fullhuman/postcss-purgecss": "5.0.0",
     "@hyas/images": "^0.2.2",
     "auto-changelog": "^2.4",
