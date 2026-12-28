@@ -32,7 +32,7 @@
     "version": "auto-changelog -p && git add CHANGELOG.md"
   },
   "devDependencies": {
-    "@fullhuman/postcss-purgecss": "5.0.0",
+    "@fullhuman/postcss-purgecss": "9.1.0",
     "@hyas/images": "^0.2.2",
     "auto-changelog": "^2.4",
     "autoprefixer": "^10.4",
